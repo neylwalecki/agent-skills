@@ -2,6 +2,8 @@
 
 [English](README.md) · **Português do Brasil** · [MIT](LICENSE)
 
+[![skills.sh](https://skills.sh/b/neylwalecki/agent-skills)](https://skills.sh/neylwalecki/agent-skills)
+
 Uma coleção de [skills para agentes de IA](https://agentskills.io/specification) criada por Neyl Walecki. Instale apenas as que quiser usar.
 
 > 🌐 **Suporte a vários idiomas.** As instruções estão em inglês. Cada skill usa o idioma do projeto nas respostas e nos arquivos que gera. Se o projeto não tiver um idioma definido, ela usa o seu. Basta instalar uma vez.
