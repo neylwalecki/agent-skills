@@ -1,0 +1,31 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Project knowledge",
+      "description": "Turn recurring corrections into reviewed project rules and keep meeting decisions connected to their sources.",
+      "skills": ["learned", "meeting-archive"]
+    },
+    {
+      "title": "Product and development",
+      "description": "Test complete user journeys, organize Git worktrees and identify disk space you can safely recover.",
+      "skills": ["product-completeness", "git-housekeeping", "safe-disk-cleanup"]
+    },
+    {
+      "title": "Design and UX",
+      "description": "Find relevant design references, refine interface details and review finished artwork at its intended size.",
+      "skills": ["design-references", "ui-refinement", "creative-review"]
+    },
+    {
+      "title": "Editorial workflows",
+      "description": "Plan distinct stories, check claims and spot repetition across a content series.",
+      "skills": ["editorial-planning", "editorial-review"]
+    },
+    {
+      "title": "Inbox triage",
+      "description": "Check replies, ownership and deadlines before deciding which messages need action.",
+      "skills": ["inbox-triage"]
+    }
+  ]
+}
