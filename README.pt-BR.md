@@ -4,6 +4,8 @@
 
 Uma coleção de [skills para agentes de IA](https://agentskills.io/specification) criada por Neyl Walecki. Instale apenas as que quiser usar.
 
+> 🌐 **Suporte a vários idiomas.** As instruções estão em inglês. Cada skill usa o idioma do projeto nas respostas e nos arquivos que gera. Se o projeto não tiver um idioma definido, ela usa o seu. Basta instalar uma vez.
+
 ## Learned
 
 **Quantas vezes você já teve que fazer a mesma correção para o seu agente de IA?**

@@ -4,6 +4,8 @@
 
 A collection of [Agent Skills](https://agentskills.io/specification) by Neyl Walecki. Install just the skills you want.
 
+> 🌐 **Multilingual by design.** The instructions are in English. Each skill responds and writes project files in the project’s language. If the project has no language preference, it uses yours. You only need one installation.
+
 ## Learned
 
 **How many times have you given your AI agent the same correction?**
