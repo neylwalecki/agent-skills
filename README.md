@@ -89,6 +89,26 @@ change and update the lesson.
 
 Open both files. The instruction should be in `AGENTS.md`, and the entry in `LEARNED.md` should point to it. To try the result, start a new session and ask for an invitation to an in-person workshop at Riverside Hall without supplying an address.
 
+### Optional reviews
+
+Use the same skill for any of these read-only reviews.
+
+- **Weekly review.** “$learned Prepare a prompt to review this project every Monday at 10 am in my local time zone and return the report privately here.” Test it once, then add it to your scheduler if you want recurring runs. Make sure it can see your local `LEARNED.md`.
+- **Several projects.** “$learned Compare pending lessons in ./store and ./docs. Show shared patterns and keep the decisions separate.”
+- **Missed lessons.** “$learned Check the following two excerpts from this project for corrections we missed. Show drafts only.” Paste only the excerpts you want reviewed. If your agent can read conversation history, you can also authorize specific conversations within a named project and date range. History access depends on the app. If the agent cannot read the selected conversation, paste the relevant excerpts. No full history export is needed.
+
+**Set up a weekly review.** In [Codex scheduled tasks](https://developers.openai.com/codex/app/automations/) or [Claude Desktop scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), select the local project containing the queue. Choose a weekly time and time zone. Use this prompt in a private task, test it against a known entry and check the first report before relying on it.
+
+```text
+Use the learned skill to review this project's LEARNED.md in read-only mode.
+List outstanding decisions, flag items already covered and state which
+sources you could not check. Report here only. Do not edit any files.
+```
+
+If the queue is local and untracked, a fresh checkout may not contain it. A missing file means the review cannot confirm the queue is empty.
+
+[How reviews handle scope, evidence and privacy](skills/learned/references/reviews.md)
+
 ### Ongoing use
 
 For routine capture, add this paragraph to your project's agent instructions, such as `AGENTS.md`.

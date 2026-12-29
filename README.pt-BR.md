@@ -89,6 +89,27 @@ Confira a alteração e atualize o aprendizado.
 
 Abra os dois arquivos. A orientação deve estar no `AGENTS.md`, e o registro no `LEARNED.md` deve indicar onde ela foi aplicada. Para testar o resultado, abra uma nova sessão e peça um convite para uma oficina presencial no Salão das Flores sem informar o endereço.
 
+### Revisões opcionais
+
+A mesma skill permite fazer estas revisões sem alterar arquivos.
+
+- **Revisão semanal.** “$learned Prepare um pedido para revisar este projeto toda segunda às 10h de Brasília e me mostrar o resultado aqui em particular.” Teste uma vez e, se quiser repetir, use o agendador de sua preferência. Confira se ele tem acesso ao `LEARNED.md` local.
+- **Vários projetos.** “$learned Compare os aprendizados pendentes de ./loja e ./documentacao. Mostre os padrões em comum e separe as decisões por projeto.”
+- **Aprendizados esquecidos.** “$learned Procure correções que deixamos de registrar nos dois trechos deste projeto a seguir. Mostre apenas os rascunhos.” Cole somente os trechos que quiser revisar. Se o agente puder consultar o histórico, você também pode autorizar a leitura de conversas específicas e delimitar o projeto e o período. O acesso ao histórico depende do aplicativo. Se o agente não conseguir ler a conversa selecionada, cole os trechos relevantes. Não é preciso exportar todo o histórico.
+
+**Como agendar a revisão semanal.** Nas [tarefas agendadas do Codex](https://developers.openai.com/codex/app/automations/) ou do [Claude Desktop](https://code.claude.com/docs/en/scheduled-tasks), selecione o projeto local que contém a fila. Defina o dia da semana, o horário e o fuso. Use o pedido abaixo em uma tarefa privada, teste com um registro conhecido e confira o primeiro relatório.
+
+```text
+Use a skill learned para revisar o LEARNED.md deste projeto em modo de
+leitura. Liste as decisões pendentes, identifique o que já está coberto
+e diga quais fontes não conseguiu conferir. Responda apenas aqui.
+Não edite arquivos.
+```
+
+Se a fila estiver fora do Git, uma cópia nova do repositório pode não conter o arquivo. A ausência do arquivo não comprova que a fila está vazia.
+
+[Escopo, evidência e privacidade nas revisões](docs/learned.pt-BR.md#revisões-opcionais)
+
 ### Uso contínuo
 
 Para incorporar a captura à rotina, acrescente este parágrafo às instruções do projeto, por exemplo, no `AGENTS.md`.
