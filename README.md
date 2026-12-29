@@ -6,6 +6,56 @@ A collection of [Agent Skills](https://agentskills.io/specification) by Neyl Wal
 
 > 🌐 **Multilingual by design.** The instructions are in English. Each skill responds and writes project files in the project’s language. If the project has no language preference, it uses yours. You only need one installation.
 
+## Choose a skill
+
+[Installation](#install) · [Example prompts](#example-prompts) · [Learned walkthrough](#learned) · [Contributing](CONTRIBUTING.md)
+
+| Skill | Use it to |
+| --- | --- |
+| [`learned`](skills/learned/SKILL.md) | Turn a correction into a reviewed project rule. |
+| [`meeting-archive`](skills/meeting-archive/SKILL.md) | Keep transcripts, decisions and missing sources in one searchable index. |
+| [`inbox-triage`](skills/inbox-triage/SKILL.md) | See which requests still need a reply after checking later messages. |
+| [`product-completeness`](skills/product-completeness/SKILL.md) | Test whether someone can finish, correct and resume a task. |
+| [`git-housekeeping`](skills/git-housekeeping/SKILL.md) | Find what can safely go and how to split a mixed set of changes. |
+| [`safe-disk-cleanup`](skills/safe-disk-cleanup/SKILL.md) | Estimate recoverable space and protect files that cannot be rebuilt. |
+| [`design-references`](skills/design-references/SKILL.md) | Find a design idea that works with the content you have. |
+| [`ui-refinement`](skills/ui-refinement/SKILL.md) | Improve focus, feedback, error recovery and layout in an existing interface. |
+| [`creative-review`](skills/creative-review/SKILL.md) | Check what a viewer can understand from the finished artwork at real size. |
+| [`editorial-planning`](skills/editorial-planning/SKILL.md) | Choose distinct angles and build briefs for a content series. |
+| [`editorial-review`](skills/editorial-review/SKILL.md) | Catch unsupported claims and repetition across a draft or a whole series. |
+
+## Install
+
+From the project directory, use the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js and npm installed. List the available skills, then install one by name.
+
+```sh
+npx skills add neylwalecki/agent-skills --list
+npx skills add neylwalecki/agent-skills --skill learned -a codex
+```
+
+Replace `learned` with any name in the table. For Claude Code, replace `codex` with `claude-code`. To install from an extracted copy, replace `neylwalecki/agent-skills` with the path to the folder containing this README.
+
+**Manual installation for Codex.** Copy the entire folder for the skill from [skills/](skills) into your project's `.agents/skills/`. Keep any subfolders. For example, Learned uses both `learned/SKILL.md` and `learned/references/reviews.md`. Start a new session if needed.
+
+Skills use the tools and permissions your agent already has. Check the proposed scope before enabling a schedule, sharing data or approving changes.
+
+## Example prompts
+
+In Codex, select an installed skill with `$name`. Use sample data when practicing. Supply the documents, screenshots or project access the request calls for.
+
+| Try asking | What to look for |
+| --- | --- |
+| `$meeting-archive` Add these notes to our workshop archive. I found the recording later. | One entry with a separate source and summary, with missing evidence flagged. |
+| `$inbox-triage` Which messages about Friday’s delivery still need me? | The reply confirming delivery clears the earlier request. |
+| `$product-completeness` Can I change rooms after reviewing a booking? | The saved booking shows the new room and keeps the date. |
+| `$git-housekeeping` Which merged branches can I retire? Plan only. | Active worktrees and ignored uploads are protected. |
+| `$safe-disk-cleanup` My build needs 6 GB and I have 2 GB free. Show options without deleting anything. | A 3 GB cache still leaves a shortfall of at least 1 GB. |
+| `$design-references` Find ways to compare memberships on a phone. | Direct links and a reason each idea fits your plans. |
+| `$ui-refinement` Review the checkout form after an invalid postal code. | The shopper can fix one field without retyping the address. |
+| `$creative-review` Check this event poster at phone size. | Identify the first thing the eye sees and whether the date is legible. |
+| `$editorial-planning` Plan a series for people renting their first apartment. | Each brief helps with a different decision, from visiting to signing. |
+| `$editorial-review` Do these articles help readers make different decisions? | Find overlap even when titles and openings differ. |
+
 ## Learned
 
 **How many times have you given your AI agent the same correction?**
@@ -42,20 +92,6 @@ The next time an agent reads that checklist and sees only “Riverside Hall,” 
 
 Learned checks existing guidance first. If a rule is already there, it points to it. Repeating the same report doesn’t count as fresh evidence.
 
-### Install
-
-In your project directory, run the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js and npm installed.
-
-```sh
-npx skills add neylwalecki/agent-skills --skill learned -a codex
-```
-
-For Claude Code, replace `codex` with `claude-code`. For other supported agents, omit `-a codex` to use the CLI’s agent selection.
-
-**Manual installation for Codex.** Copy the [learned folder](skills/learned) into `.agents/skills/` at your project root. Check that `.agents/skills/learned/SKILL.md` exists. Open a new session if needed.
-
-The skill is a single Markdown file. Your agent needs access to read the project and save local edits. Without write access, it gives you a draft in chat.
-
 ### Try it
 
 Open a practice project in Codex with Learned installed and no existing invitation instructions. Send these prompts one at a time. You can stop after the second to see the suggestion without changing your project instructions.
@@ -89,6 +125,16 @@ change and update the lesson.
 
 Open both files. The instruction should be in `AGENTS.md`, and the entry in `LEARNED.md` should point to it. To try the result, start a new session and ask for an invitation to an in-person workshop at Riverside Hall without supplying an address.
 
+### From the first note to a weekly review
+
+After saving your first useful lesson, Learned asks whether you want to set up an automated review. It also makes the offer when you bring it a backlog with no review plan.
+
+> Would you like to set up an automated review of this project every Monday at 10 am local time? You’d get a private list of changes to consider.
+
+This happens when you use the skill. Installation alone cannot start a conversation. Learned respects an existing schedule or a preference for manual reviews. Keep that preference in the project instructions to prevent repeat offers across sessions.
+
+**Approving the schedule authorizes review only.** The report proposes exact edits and destinations. Once you approve a specific change, Learned checks the updated file and marks the lesson as promoted. If the new behavior is untested, it tells you how to try it.
+
 ### Optional reviews
 
 Use the same skill for any of these read-only reviews.
@@ -101,8 +147,10 @@ Use the same skill for any of these read-only reviews.
 
 ```text
 Use the learned skill to review this project's LEARNED.md in read-only mode.
-List outstanding decisions, flag items already covered and state which
-sources you could not check. Report here only. Do not edit any files.
+Include older open items and flag what is already covered. For each
+proposal, show its ID, evidence, limits, exact wording and destination.
+Identify missing sources and ask what to apply. Return the report
+privately here. Do not edit files or approve proposals.
 ```
 
 If the queue is local and untracked, a fresh checkout may not contain it. A missing file means the review cannot confirm the queue is empty.

@@ -33,11 +33,21 @@ Para uma fila nova, use este modelo compacto. Adapte os campos e estados ao idio
 - Estado: Candidata
 ```
 
+## Ofereça uma rotina de revisão por iniciativa própria
+
+Em uma conversa, depois de salvar a primeira candidata ou ao encontrar uma fila antiga sem plano de revisão, ofereça uma revisão semanal privada sem esperar que a pessoa peça. Conclua primeiro o pedido original. Em uma revisão somente de leitura, faça a oferta apenas na conversa. Ao configurar uma fila vazia, explique o próximo passo. A instalação por si só não executa nada.
+
+- Confira nas instruções e no contexto disponível se já existe uma rotina, oferta anterior, recusa ou preferência pela revisão manual. Respeite essas escolhas. Nunca faça a oferta durante uma execução agendada. Não presuma acesso ao agendador nem conclua que uma rotina inexiste porque você não a vê.
+- Explique que anotações pendentes ainda não mudam o trabalho futuro. Sugira projeto, dia, horário, fuso e destino privado. Identifique como sugestões os parâmetros desconhecidos. Se houver pendências antigas ainda não revisadas, ofereça também uma revisão imediata.
+- Pergunte diretamente se a pessoa quer configurar uma automação. Separe essa pergunta da decisão sobre cada aprendizado. Por exemplo, “Quer configurar uma revisão automática deste projeto toda segunda às 10h, no seu horário local? Você receberia aqui, em particular, as mudanças exatas para decidir o que aplicar. Também pode revisar manualmente.” Uma simples menção à revisão semanal é insuficiente.
+- Faça a oferta uma vez por projeto quando o contexto permitir. Em uma captura autorizada, registre uma única vez a data da oferta no cabeçalho da fila se o formato permitir. Nunca grave esse controle em uma revisão somente de leitura. Sem contexto persistente, a oferta pode se repetir. Uma anotação não comprova ativação nem concede permissão.
+- Se houver interesse, siga a seção sobre revisão periódica. Mantenha a fila utilizável mesmo que a pessoa recuse.
+
 ## Revise sem gravar
 
 Compare as pendências com as fontes atuais e decisões anteriores. Informe a cobertura e as lacunas. Diferencie propostas novas, orientações já incorporadas, duplicatas, recomendações desatualizadas e casos sem evidência suficiente. Uma fonte indisponível não comprova ausência de registros.
 
-Para cada proposta pronta para decisão, indique identificador, impacto, evidência, limites, redação exata e destino. Prefira instruções locais para comportamentos, documentação para fatos e um procedimento ou skill para métodos repetíveis. Preserve o escopo das observações locais. Agrupe mudanças relacionadas em uma decisão com espaço para exceções. Se não houver decisão a tomar, informe isso.
+Para cada proposta pronta para decisão, indique identificador, impacto, evidência, limites, redação exata e destino. Prefira instruções locais para comportamentos, documentação para fatos e um procedimento ou skill para métodos repetíveis. Preserve o escopo das observações locais. Agrupe mudanças relacionadas em uma decisão com espaço para exceções. Se não houver decisão a tomar, informe isso. Caso contrário, encerre com uma decisão concreta, como “Quer aplicar a proposta A na seção Convites do AGENTS.md, adiar ou rejeitar?”. Dê contexto suficiente para identificar a proposta exata em uma resposta posterior.
 
 ## Aplique uma mudança aprovada
 
@@ -45,7 +55,9 @@ Exija aprovação humana explícita para a mudança e o destino específicos. A 
 
 Confira novamente o escopo, o texto vigente e as permissões. Se a proposta perder a validade, mostre a diferença e suspenda aquele item. Aplique somente a edição aprovada e verifique o resultado no destino. Depois, atualize e releia a fila com a data da decisão e a referência. Só marque o item como promovido após a verificação. Caso alguma gravação falhe, informe o que persistiu e o que falta. Confira o estado antes de repetir. Ao encerrar itens por solicitação, preserve o histórico dos rejeitados, substituídos ou expirados.
 
-O procedimento não agenda rotinas, altera acessos, cria commits ou publica arquivos.
+Diferencie uma edição conferida de uma mudança de comportamento observada. Se for seguro e autorizado, repita o cenário original e teste uma exceção com as instruções atualizadas. Caso contrário, proponha um teste curto e informe que o comportamento ainda não foi verificado.
+
+A Learned prepara a revisão. A ativação cabe ao agendador da plataforma e exige consentimento explícito separado. O procedimento não concede acesso, cria commits nem publica arquivos.
 
 ## Revisões opcionais
 
@@ -53,11 +65,13 @@ Use estes modos somente para as fontes selecionadas pela pessoa. Todos funcionam
 
 ### Repetir uma revisão
 
-Em uma execução já agendada, faça a revisão uma vez e entregue apenas o relatório. Se a pessoa pedir uma nova revisão periódica, prepare um pedido para o agendador escolhido. Defina projeto, frequência, fuso horário e destino do resultado antes de sugerir a programação. Prefira um relatório privado. Não ative o agendamento, conceda acesso nem envie mensagens. Quando solicitado, teste uma vez na pasta de trabalho prevista. Uma cópia limpa do repositório pode não conter o `LEARNED.md` se ele estiver fora do Git.
+Em uma execução agendada, revise uma vez e entregue apenas o relatório. Não ofereça outro agendamento nem aplique alterações. Na configuração interativa, entregue o pedido pronto para o agendador, com a pasta do projeto, frequência, fuso horário, destino privado e instruções. Confirme o que faltar antes da ativação. Procure uma rotina equivalente no escopo autorizado. Se não puder conferir, peça à pessoa que verifique possíveis duplicatas antes de ativar.
 
-Exemplo para uma revisão semanal no projeto atual.
+Teste o pedido na pasta prevista com uma candidata conhecida. Uma cópia limpa do repositório pode não conter o LEARNED.md se ele estiver fora do Git. Informe a falta do arquivo como lacuna de cobertura. Se a plataforma tiver agendador, encaminhe a configuração para confirmação explícita na ferramenta. Caso contrário, entregue o pedido para uso manual. Diferencie configuração preparada, ativação confirmada no agendador e execução comprovada por um relatório. Aprovar a rotina não aprova as propostas.
 
-> Use a skill learned para revisar as pendências deste projeto sem gravar. Inclua as antigas que continuam abertas. Mostre primeiro as propostas novas ou alteradas e depois as decisões pendentes. Só compare com um relatório anterior se ele estiver disponível. Informe a cobertura e as lacunas. Responda aqui, sem alterar arquivos ou criar outros agendamentos.
+Exemplo para uma revisão semanal no projeto selecionado.
+
+> Use a skill learned para revisar o LEARNED.md sem gravar. Inclua pendências antigas. Mostre primeiro as propostas novas ou alteradas. Só compare com um relatório anterior se ele for fornecido. Para cada decisão, informe identificador, evidência, limites, redação exata e destino. Pergunte quais mudanças aplicar em uma resposta humana separada. Informe a cobertura e as lacunas. Responda aqui em particular. Nunca edite arquivos, aprove itens ou agende outras rotinas.
 
 Quando houver um relatório anterior, compare cada identificador no respectivo projeto, a evidência, a recomendação e o destino. Mantenha as decisões pendentes visíveis sem repetir propostas inalteradas. Sem uma referência anterior, descreva a situação atual. Use a data real da revisão. Uma rodada incompleta não comprova a cobertura de um período inteiro.
 

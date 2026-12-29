@@ -4,11 +4,13 @@ These modes are read-only. Combine them only for the sources the user selected. 
 
 ## Repeat a review
 
-When running an existing scheduled review, perform the review once and return only the report. If asked to set up a recurring review, prepare a prompt for the user's scheduler. Specify the project, the interval, the time zone and the output destination before suggesting a schedule. Prefer a private result. Do not enable a schedule, grant access or send a message. Run once on request in the intended working directory first. A clean checkout may lack an untracked LEARNED.md.
+On a scheduled run, review once and return only the report. Never offer another schedule or apply edits. During interactive setup, give the user a ready-to-use task with the project root, cadence, time zone, private destination and review prompt. Confirm any missing settings before activation. Check for an equivalent schedule within authorized scope. If you cannot check, ask the user to check for duplicates before enabling it.
 
-Example prompt for a weekly task scoped to the current project:
+Test the prompt in the intended directory against a known candidate. A clean checkout may lack an untracked LEARNED.md. Report a missing file as a coverage gap. If the host has a scheduler, hand off to its native setup for explicit confirmation. Otherwise provide the prompt for manual use. Distinguish prepared, enabled (verified in the scheduler) and successfully run (verified by an actual report). Schedule approval never approves proposals.
 
-> Use learned to review this project's pending lessons without writing. Include older open items. Show new or changed proposals first, then outstanding decisions. Compare with the previous report only if supplied. State coverage and any gaps. Return the report here. Do not change files or schedule further work.
+Example prompt for a weekly task in the selected project.
+
+> Use learned to review LEARNED.md without writing. Include older open items. Show new or changed proposals first. Compare with the previous report only if supplied. Give each decision an ID, evidence, limits, exact edit and destination. Ask which changes to apply in a separate human reply. State coverage and gaps. Return the report privately here. Never edit files, approve items or schedule further work.
 
 If a prior report is available, compare each scoped ID and its evidence, recommendation and destination. Keep unresolved decisions visible without repeating unchanged proposals. Without a baseline, label the result a snapshot. Use the actual review date. Never claim a complete interval based on an incomplete run.
 

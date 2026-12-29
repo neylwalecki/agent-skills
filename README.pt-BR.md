@@ -6,6 +6,56 @@ Uma coleção de [skills para agentes de IA](https://agentskills.io/specificatio
 
 > 🌐 **Suporte a vários idiomas.** As instruções estão em inglês. Cada skill usa o idioma do projeto nas respostas e nos arquivos que gera. Se o projeto não tiver um idioma definido, ela usa o seu. Basta instalar uma vez.
 
+## Escolha uma skill
+
+[Instalação](#instalação) · [Exemplos de uso](#exemplos-de-uso) · [Guia da Learned](#learned) · [Como contribuir](CONTRIBUTING.md#como-incluir-uma-skill)
+
+| Skill | Quando usar |
+| --- | --- |
+| [`learned`](docs/learned.pt-BR.md) | Transformar uma correção em uma regra revisada do projeto. |
+| [`meeting-archive`](docs/meeting-archive.pt-BR.md) | Organizar transcrições, decisões e fontes pendentes em um índice. |
+| [`inbox-triage`](docs/inbox-triage.pt-BR.md) | Descobrir quais pedidos ainda exigem resposta depois de conferir as mensagens seguintes. |
+| [`product-completeness`](docs/product-completeness.pt-BR.md) | Verificar se a pessoa consegue concluir, corrigir e retomar uma tarefa. |
+| [`git-housekeeping`](docs/git-housekeeping.pt-BR.md) | Identificar o que preservar no Git e como dividir mudanças em commits. |
+| [`safe-disk-cleanup`](docs/safe-disk-cleanup.pt-BR.md) | Estimar o espaço recuperável e proteger arquivos insubstituíveis. |
+| [`design-references`](docs/design-references.pt-BR.md) | Buscar soluções visuais adequadas ao conteúdo disponível. |
+| [`ui-refinement`](docs/ui-refinement.pt-BR.md) | Melhorar foco, retorno das ações, tratamento de erros e composição de uma interface. |
+| [`creative-review`](docs/creative-review.pt-BR.md) | Avaliar o que o público entende da peça final no tamanho de uso. |
+| [`editorial-planning`](docs/editorial-planning.pt-BR.md) | Escolher abordagens distintas e preparar pautas para uma série. |
+| [`editorial-review`](docs/editorial-review.pt-BR.md) | Detectar afirmações sem respaldo e repetições em um texto ou em uma série. |
+
+## Instalação
+
+Com Node.js e npm instalados, execute o [Skills CLI](https://github.com/vercel-labs/skills) na pasta do projeto. Liste as skills disponíveis e instale a que quiser pelo nome.
+
+```sh
+npx skills add neylwalecki/agent-skills --list
+npx skills add neylwalecki/agent-skills --skill learned -a codex
+```
+
+Substitua `learned` pelo nome da tabela. Para o Claude Code, troque `codex` por `claude-code`. Para instalar a partir de uma cópia descompactada, substitua `neylwalecki/agent-skills` pelo caminho da pasta que contém este README.
+
+**Instalação manual no Codex.** Copie a pasta inteira da skill escolhida em [skills/](skills) para `.agents/skills/` no projeto. Mantenha as subpastas. A Learned, por exemplo, usa `learned/SKILL.md` e `learned/references/reviews.md`. Se necessário, abra uma nova sessão.
+
+As skills usam as ferramentas e permissões que o agente já tem. Confira o escopo antes de ativar uma rotina, compartilhar dados ou aprovar mudanças.
+
+## Exemplos de uso
+
+No Codex, digite `$nome` para selecionar uma skill instalada. Para experimentar, use dados fictícios. Forneça os documentos, capturas de tela ou acessos ao projeto necessários para cada pedido.
+
+| Experimente pedir | O que observar |
+| --- | --- |
+| `$meeting-archive` Inclua estas notas no acervo de oficinas. Encontrei a gravação depois. | Uma entrada com fonte e resumo separados e indicação do que falta. |
+| `$inbox-triage` Quais mensagens sobre a entrega de sexta ainda dependem de mim? | A resposta que confirma a entrega resolve o pedido anterior. |
+| `$product-completeness` Consigo mudar a sala depois de revisar a reserva? | A reserva salva mostra a sala nova e mantém a data. |
+| `$git-housekeeping` Quais branches integradas posso remover? Quero só o plano. | Pastas em uso e uploads ignorados pelo Git ficam protegidos. |
+| `$safe-disk-cleanup` A compilação exige 6 GB e tenho 2 GB livres. Mostre opções sem apagar nada. | Mesmo com 3 GB de cache recuperável, ainda falta pelo menos 1 GB. |
+| `$design-references` Encontre formas de comparar planos de assinatura pelo celular. | Links diretos e o motivo pelo qual cada ideia se aplica aos seus planos. |
+| `$ui-refinement` Revise o formulário de compra quando o CEP está incorreto. | A pessoa consegue corrigir o campo sem redigitar o endereço. |
+| `$creative-review` Avalie este cartaz de evento no tamanho de um celular. | O que chama atenção primeiro e se a data está legível. |
+| `$editorial-planning` Planeje uma série para quem vai alugar o primeiro apartamento. | Cada pauta ajuda em uma decisão diferente, da visita à assinatura. |
+| `$editorial-review` Estes artigos ajudam em decisões diferentes? | Sobreposições mesmo quando os títulos e as aberturas são diferentes. |
+
 ## Learned
 
 **Quantas vezes você já teve que fazer a mesma correção para o seu agente de IA?**
@@ -42,20 +92,6 @@ Na próxima vez que o agente ler a lista e encontrar apenas “Salão das Flores
 
 A Learned consulta primeiro as orientações existentes. Se a regra já estiver documentada, ela mostra onde. Repetir o relato de um mesmo caso não aumenta a contagem de ocorrências.
 
-### Instalação
-
-Com Node.js e npm instalados, execute o [Skills CLI](https://github.com/vercel-labs/skills) na pasta do projeto.
-
-```sh
-npx skills add neylwalecki/agent-skills --skill learned -a codex
-```
-
-Para o Claude Code, troque `codex` por `claude-code`. Para escolher outro agente compatível pelo instalador, retire `-a codex`.
-
-**Instalação manual no Codex.** Copie a [pasta learned](skills/learned) para `.agents/skills/` na raiz do projeto. Confira se o arquivo `.agents/skills/learned/SKILL.md` existe. Se necessário, abra uma nova sessão.
-
-A skill consiste em um arquivo Markdown. O agente precisa ter acesso aos arquivos do projeto e permissão para salvar alterações locais. Sem permissão de escrita, ele entrega um rascunho na conversa.
-
 ### Experimente
 
 Abra um projeto de teste no Codex com a Learned instalada e sem orientações prévias sobre convites. Envie os pedidos abaixo um de cada vez. Você pode parar depois do segundo para ver a sugestão sem mudar as instruções do projeto.
@@ -89,6 +125,16 @@ Confira a alteração e atualize o aprendizado.
 
 Abra os dois arquivos. A orientação deve estar no `AGENTS.md`, e o registro no `LEARNED.md` deve indicar onde ela foi aplicada. Para testar o resultado, abra uma nova sessão e peça um convite para uma oficina presencial no Salão das Flores sem informar o endereço.
 
+### Da primeira anotação à revisão semanal
+
+Depois do primeiro registro útil, a Learned pergunta se você quer configurar uma revisão automática. A oferta também vale para projetos que já acumularam pendências sem uma rotina definida.
+
+> Quer configurar uma revisão automática deste projeto toda segunda às 10h, no seu horário local? Você receberia as propostas em particular para decidir o que aplicar.
+
+A pergunta aparece durante o uso da skill. A instalação sozinha não abre uma conversa. Se já houver uma rotina ou preferência pela revisão manual, a Learned respeita essa escolha. Para evitar ofertas repetidas em novas sessões, mantenha a preferência nas instruções do projeto.
+
+**Aprovar a rotina autoriza apenas a revisão.** O relatório mostra as mudanças sugeridas e onde aplicá-las. Depois que você aprovar uma mudança específica, a Learned confere o arquivo atualizado e marca a candidata como promovida. Se ainda não testou o comportamento, ela indica como fazê-lo.
+
 ### Revisões opcionais
 
 A mesma skill permite fazer estas revisões sem alterar arquivos.
@@ -101,9 +147,10 @@ A mesma skill permite fazer estas revisões sem alterar arquivos.
 
 ```text
 Use a skill learned para revisar o LEARNED.md deste projeto em modo de
-leitura. Liste as decisões pendentes, identifique o que já está coberto
-e diga quais fontes não conseguiu conferir. Responda apenas aqui.
-Não edite arquivos.
+leitura. Inclua pendências antigas e identifique o que já está coberto.
+Para cada proposta, mostre o identificador, a evidência, os limites,
+o texto e o destino. Indique fontes indisponíveis e pergunte o que aplicar.
+Responda aqui em particular. Não altere arquivos nem aprove propostas.
 ```
 
 Se a fila estiver fora do Git, uma cópia nova do repositório pode não conter o arquivo. A ausência do arquivo não comprova que a fila está vazia.
